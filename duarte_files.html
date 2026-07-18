@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Duart's Files</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            overflow-x: hidden;
+        }
+
+        /* --- ESTRUTURA DO MENU NORMAL ANTES DA SENHA --- */
+        header {
+            background-color: #1a365d; 
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ffb900; 
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .folder-stack {
+            position: relative;
+            width: 44px;
+            height: 36px;
+        }
+        .folder-back {
+            position: absolute;
+            background: #ff5722;
+            width: 38px;
+            height: 26px;
+            border-radius: 3px;
+            top: 0; left: 2px;
+        }
+        .folder-mid {
+            position: absolute;
+            background: #4caf50;
+            width: 40px;
+            height: 26px;
+            border-radius: 3px;
+            top: 3px; left: 1px;
+        }
+        .folder-front {
+            position: absolute;
+            background: #ffc107;
+            width: 42px;
+            height: 26px;
+            border-radius: 4px 4px 2px 2px;
+            bottom: 0; left: 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .folder-tab {
+            position: absolute;
+            background: #ffc107;
+            width: 16px;
+            height: 6px;
+            top: 6px; left: 0;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .brand-text {
+            color: #ffffff;
+            line-height: 1;
+        }
+        .brand-sub {
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            display: block;
+            margin-bottom: -2px;
+        }
+        .brand-main {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-btn {
+            color: #ffffff;
+            text-align: center;
+            cursor: pointer;
+        }
+        .menu-icon {
+            width: 24px;
+            height: 3px;
+            background-color: #ffb900;
+            margin: 4px auto;
+            display: block;
+            border-radius: 2px;
+        }
+        .menu-text {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .search-container {
+            background-color: #1a365d;
+            padding: 10px 16px;
+            display: flex;
+        }
+        .search-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            font-size: 16px;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+        .search-btn {
+            background-color: #ffb900;
+            border: none;
+            width: 50px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-icon {
+            width: 16px;
+            height: 16px;
+            border: 3px solid #1a365d;
+            border-radius: 50%;
+            position: relative;
+        }
+        .search-icon::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background-color: #1a365d;
+            transform: rotate(-45deg);
+            top: 11px;
+            left: 11px;
+        }
+
+        .main-content {
+            padding: 30px 20px 0 20px;
+        }
+
+        .section-title {
+            color: #4a7bb0;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            position: relative;
+        }
+        .section-title::before {
+            content: '• ';
+            color: #4a7bb0;
+        }
+        
+        .double-underline {
+            width: 60px;
+            height: 3px;
+            background-color: #ffb900;
+            margin-bottom: 18px;
+            position: relative;
+        }
+        .double-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 60px;
+            height: 3px;
+            background-color: #ffb900;
+        }
+
+        .okay-btn {
+            background-color: #0c6291;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin-bottom: 35px;
+        }
+        .okay-btn .arrow {
+            border-left: 2px solid rgba(255,255,255,0.4);
+            padding-left: 12px;
+            font-size: 16px;
+        }
+
+        .btn-group {
+            width: 170px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .choice-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #0c6291;
+            cursor: pointer;
+        }
+        .choice-btn.sim {
+            background-color: #ffffff;
+            color: #4a7bb0;
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+        }
+        .choice-btn.nao {
+            background-color: #1a365d;
+            color: #ffffff;
+            border-radius: 0 0 6px 6px;
+        }
+
+        .name-list-container {
+            display: none;
+            margin-bottom: 30px;
+            padding-left: 5px;
+        }
+        .name-list-item {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a365d;
+            margin-bottom: 5px;
+        }
+
+        .folders-section {
+            background-color: #181818;
+            margin: 20px -20px 0 -20px;
+            padding: 10px 0;
+        }
+        .folder-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #2d2d2d;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #181818;
+        }
+        .folder-item:last-child {
+            border-bottom: none;
+        }
+        .folder-name-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .folder-name-container::before {
+            content: '•';
+            color: #ffffff;
+            margin-right: 5px;
+        }
+        .emoji-folder {
+            font-size: 22px;
+        }
+
+        .privacy-section {
+            background-color: #eef2f7;
+            padding: 35px 20px;
+            margin: 0 -20px;
+            text-align: center;
+        }
+        .privacy-title {
+            font-family: 'Georgia', serif;
+            color: #1a365d;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .privacy-text {
+            font-size: 12px;
+            font-weight: bold;
+            color: #0f2340;
+            line-height: 1.5;
+            max-width: 90%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .privacy-line {
+            margin: 0 auto 20px auto;
+        }
+
+        /* --- TELA DE SENHA --- */
+        #password-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: #427478; 
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .password-container {
+            width: 100%;
+            background-color: #718e90; 
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .password-container label {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .password-box {
+            width: 80%;
+            max-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px solid #427478;
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 18px;
+            text-align: center;
+            color: #1a365d;
+            outline: none;
+            font-weight: bold;
+        }
+
+        .submit-pass-btn {
+            margin-top: 12px;
+            background-color: #1a365d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- ESTILOS DO MEU DASHBOARD DEPOIS DA SENHA (Liquid Glass) --- */
+        #secret-dashboard {
+            display: none;
+            background: #020813;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 10000;
+            color: #ffffff;
+        }
+
+        .bg-fluid-1 {
+            position: absolute;
+            width: 320px;
+            height: 420px;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            top: -50px; right: -20px;
+            opacity: 0.5; z-index: 1;
+            transform: rotate(-15deg);
+        }
+
+        .bg-fluid-2 {
+            position: absolute;
+            width: 360px;
+            height: 400px;
+            background: linear-gradient(135deg, #0ea5e9, #059669);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            bottom: 10%; left: -80px;
+            opacity: 0.6; z-index: 1;
+        }
+
+        .fixed-header {
+            position: absolute;
+            top: 25px; left: 20px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: calc(100% - 40px);
+        }
+        .fixed-header h2 {
+            font-size: 26px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* Botão Mais (+) Redondo */
+        .add-person-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            pointer-events: auto;
+        }
+
+        .content-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100vw; height: 85vh; 
+            z-index: 3;
+        }
+
+        .view-section {
+            display: none;
+            width: 100vw; height: 100%;
+            overflow-y: auto;
+        }
+        .view-section.active { display: block; }
+
+        #sec-people { padding: 95px 20px 20px 20px; }
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 15px;
+        }
+        .person-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .person-thumb {
+            width: 100%; height: 85px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+        }
+        .person-name-label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+            color: #cbd5e1;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .gallery-container {
+            background: #000000;
+            width: 100vw; height: 100%;
+            padding: 40px 20px;
+        }
+        .gallery-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px;
+        }
+        .gallery-title { font-size: 22px; font-weight: bold; color: #fff; }
+        .gallery-icons { font-size: 20px; display: flex; gap: 15px; color: #fff; }
+        
+        .video-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        }
+        .video-item { display: flex; flex-direction: column; }
+        .video-thumb {
+            aspect-ratio: 1 / 1; background-color: #333333;
+            border-radius: 24px; margin-bottom: 6px;
+        }
+        .video-meta-title { font-size: 14px; color: #ffffff; }
+        .video-meta-time { font-size: 11px; color: #888888; }
+
+        .recorder-container {
+            background: #000000;
+            width: 100vw; height: 100%;
+            padding: 50px 20px;
+            display: flex; flex-direction: column; align-items: center;
+            position: relative;
+        }
+        .recorder-menu-icon {
+            position: absolute; left: 20px; top: 52px;
+            font-size: 22px; color: #ffffff;
+        }
+        .recorder-header { text-align: center; margin-top: 40px; }
+        .recorder-title { font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+        .recorder-subtitle { font-size: 14px; color: #8c8c8c; }
+        .recorder-empty-msg { color: #8c8c8c; font-size: 16px; margin-top: 140px; }
+        .recorder-btn-mic {
+            position: absolute; bottom: 40px;
+            width: 70px; height: 70px;
+            background-color: #f05454; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 26px;
+            box-shadow: 0 4px 20px rgba(240, 84, 84, 0.4);
+        }
+
+        #sec-stories { padding: 85px 20px 20px 20px; }
+        .story-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 16px; border-radius: 14px; margin-bottom: 12px;
+        }
+
+        #sec-search { padding: 85px 20px 20px 20px; }
+        .search-glass-panel {
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; padding: 20px; height: 100%;
+        }
+        .search-box-wrapper {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px; padding: 12px 14px; display: flex;
+            margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .search-box-wrapper input {
+            background: transparent; border: none; color: white; flex: 1; outline: none; font-size: 16px;
+        }
+        .search-counter {
+            font-size: 13px; color: #8892b0; margin-bottom: 15px; padding-left: 2px; font-weight: 500;
+        }
+        .highlight-name {
+            background-color: #555555; color: #ffffff;
+            padding: 2px 8px; border-radius: 6px;
+            font-size: 13px; font-weight: bold; display: inline-block;
+        }
+
+        .dock-container {
+            position: absolute; bottom: 25px; left: 0; right: 0;
+            width: 92%; margin: 0 auto;
+            display: flex; justify-content: center; z-index: 10;
+        }
+        .dock {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 12px; border-radius: 30px;
+            display: flex; align-items: center; justify-content: space-between; width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .dock-btn {
+            width: 48px; height: 48px; border-radius: 50%; border: none;
+            background: transparent; color: rgba(255, 255, 255, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s ease; flex-shrink: 0;
+        }
+        .dock-btn.active {
+            background: rgba(255, 255, 255, 0.15); color: #ffffff;
+            transform: scale(1.05); backdrop-filter: blur(5px);
+        }
+        .dock-btn svg { width: 22px; height: 22px; fill: currentColor; }
+        .search-separator { width: 1px; height: 22px; background: rgba(255,255,255,0.2); margin: 0 2px; }
+
+        /* --- SUB-TELA NOVO REGISTRO (FOTO 2) --- */
+        #add-person-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: #0b0f19;
+            z-index: 20000;
+            padding: 25px 20px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 25px; left: 20px;
+            font-size: 28px;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .photo-picker-circle {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background-color: #2a2e3d;
+            margin-top: 60px;
+            display: flex;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+            border: 2px dashed rgba(255,255,255,0.2);
+            background-size: cover;
+            background-position: center;
+        }
+        .photo-picker-circle span { font-size: 36px; color: #a0a5b5; }
+
+        .form-input-container {
+            width: 100%;
+            max-width: 320px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .form-input-label-name {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 38px;
+            color: #ffffff;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .form-input-label-desc {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: bold;
+            font-size: 22px;
+            color: #ffffff;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .form-field {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .save-person-btn {
+            background-color: #0c6291;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 12px 40px;
+            border: none; border-radius: 25px;
+            cursor: pointer; margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(12, 98, 145, 0.4);
+        }
+
+        /* --- SUB-TELA VISUALIZAR PERFIL EDITADO (FOTO 3) --- */
+        #view-profile-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: #0b0f19;
+            z-index: 25000;
+            padding: 25px 20px;
+            flex-direction: column;
+            align-items: center;
+        }
+        .profile-photo-large {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background-color: #2a2e3d;
+            margin-top: 60px;
+            background-size: cover;
+            background-position: center;
+        }
+        .profile-name-large {
+            font-size: 42px;
+            font-weight: 400;
+            color: #ffffff;
+            margin-top: 25px;
+            text-align: center;
+        }
+        .profile-desc-large {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-top: 25px;
+            text-align: center;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+        .profile-footer-icon {
+            position: absolute;
+            bottom: 40px;
+            width: 50px; height: 50px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= MENU NORMAL ANTES DA SENHA ================= -->
+    <div id="main-wrapper">
+        <header>
+            <div class="logo-container">
+                <div class="folder-stack">
+                    <div class="folder-back"></div>
+                    <div class="folder-mid"></div>
+                    <div class="folder-tab"></div>
+                    <div class="folder-front"></div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-sub">Duart's</span>
+                    <span class="brand-main">Files</span>
+                </div>
+            </div>
+            <div class="menu-btn">
+                <span class="menu-icon"></span>
+                <span class="menu-icon"></span>
+                <span class="menu-icon"></span>
+                <span class="menu-text">Menu</span>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search">
+            <button class="search-btn">
+                <span class="search-icon"></span>
+            </button>
+        </div>
+
+        <div class="main-content">
+            <div class="section-title">Acessar Duart's files</div>
+            <div class="double-underline"></div>
+            
+            <button class="okay-btn" onclick="triggerPasswordScreen()">
+                <span>Okay!</span>
+                <span class="arrow">&gt;</span>
+            </button>
+
+            <div class="section-title">Seu nome está na lista de acesso? Veja.</div>
+            <div class="double-underline"></div>
+
+            <div class="btn-group">
+                <div class="choice-btn sim" onclick="toggleNameList(true)">Sim</div>
+                <div class="choice-btn nao" onclick="toggleNameList(false)">Não</div>
+            </div>
+
+            <!-- Lista de Nomes Dinâmica -->
+            <div class="name-list-container" id="access-name-list">
+                <div class="name-list-item">• Guilherme</div>
+                <div class="name-list-item">• Lucas</div>
+            </div>
+
+            <!-- Pastas Decorativas -->
+            <div class="folders-section">
+                <a href="#" class="folder-item">
+                    <div class="folder-name-container">
+                        <span>Video folders</span>
+                        <span class="emoji-folder">📁</span>
+                    </div>
+                </a>
+                <a href="#" class="folder-item">
+                    <div class="folder-name-container">
+                        <span>Photo Folders</span>
+                        <span class="emoji-folder">📁</span>
+                    </div>
+                </a>
+                <a href="#" class="folder-item">
+                    <div class="folder-name-container">
+                        <span>Audio Folders</span>
+                        <span class="emoji-folder">📁</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Privacy Notice -->
+            <div class="privacy-section">
+                <div class="privacy-title">Privacy Notice</div>
+                <div class="double-underline privacy-line"></div>
+                <div class="privacy-text">
+                    No fluxo acelerado do dia a dia, nossa mente deixa escapar detalhes preciosos.<br>
+                    Conversas, momentos com amigos e decisões importantes somem com o tempo.<br>
+                    Foi para contra-atacar esse esquecimento que o Duarte Files nasceu.<br>
+                    Ele não é só um código no cartão de memória; é o meu banco de dados pessoal.<br>
+                    A ideia central é ter controle total e absoluto sobre as minhas memórias.<br>
+                    Aqui, eu guardo pedaço por pedaço, detalhe por detalhe, de tudo o que importa.<br>
+                    Este projeto foi construído movido por três pilares fundamentais:<br>
+                    O primeiro é o Registro do Tempo, salvando o que houve em dias específicos.<br>
+                    Saber o que foi dito e sentido transforma o arquivo em uma máquina do tempo.<br>
+                    O segundo pilar é a Preservação das Conexões com as pessoas que conheço.<br>
+                    Amigos, parcerias e ideias trocadas ficam salvos para nunca serem esquecidos.<br>
+                    O terceiro pilar é o Legado Familiar, protegendo a história da minha família.<br>
+                    Momentos dentro de casa e conquistas compartilhadas merecem esse cuidado.<br>
+                    O Duarte Files existe porque percebi que cada fragmento da minha vida tem valor.<br>
+                    Juntar essas informações de forma organizada e offline me dá uma certeza:<br>
+                    A minha trajetória não está apenas passando no piloto automático.<br>
+                    Ela está sendo devidamente documentada por quem mais importa: eu mesmo.<br>
+                    Cada bloco adicionado aqui é um tijolo a mais na construção do meu legado.<br>
+                    Esta é a inicialização do sistema.<br>
+                    Bem-vindo ao Duarte Files.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE SENHA INTERMEDIÁRIA -->
+    <div id="password-screen">
+        <div class="password-container">
+            <label>Acesso Restrito - Insira a Chave</label>
+            <input type="password" id="security-key" class="password-box" placeholder="Digite a senha aqui...">
+            <button class="submit-pass-btn" onclick="checkPassword()">Confirmar</button>
+        </div>
+    </div>
+
+
+    <!-- ================= DASHBOARD OCULTO ================= -->
+    <div id="secret-dashboard">
+        <div class="bg-fluid-1"></div>
+        <div class="bg-fluid-2"></div>
+
+        <!-- TÍTULO FIXO COM BOTÃO MAIS (+) -->
+        <div class="fixed-header" id="main-header">
+            <h2>Pessoas Registradas</h2>
+            <div class="add-person-btn" id="header-add-icon" onclick="openAddPersonScreen()">+</div>
+        </div>
+
+        <div class="content-overlay">
+            <!-- ABA 1: PESSOAS -->
+            <div id="sec-people" class="view-section active">
+                <div class="people-grid" id="custom-people-grid">
+                    <!-- Cards iniciais padrão -->
+                    <div class="person-card" onclick="openProfile('Exemplo 1', '', 'Texto descritivo de teste.')"><div class="person-thumb"></div><div class="person-name-label">Exemplo 1</div></div>
+                    <div class="person-card" onclick="openProfile('Exemplo 2', '', 'Outra descrição padrão.')"><div class="person-thumb"></div><div class="person-name-label">Exemplo 2</div></div>
+                </div>
+            </div>
+
+            <!-- ABA 2: VÍDEOS -->
+            <div id="sec-videos" class="view-section">
+                <div class="gallery-container">
+                    <div class="gallery-header">
+                        <div class="gallery-title">Vídeos gerais</div>
+                        <div class="gallery-icons"><span>+</span> <span>🔍</span> <span>⋮</span></div>
+                    </div>
+                    <div class="video-grid">
+                        <div class="video-item">
+                            <div class="video-thumb"></div>
+                            <span class="video-meta-title">exemplo</span>
+                            <span class="video-meta-time">12:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: ÁUDIOS -->
+            <div id="sec-audios" class="view-section">
+                <div class="recorder-container">
+                    <div class="recorder-menu-icon">☰</div>
+                    <div class="recorder-header">
+                        <div class="recorder-title">Todas as gravações</div>
+                        <div class="recorder-subtitle">0 gravação</div>
+                    </div>
+                    <div class="recorder-empty-msg">Nenhuma gravação</div>
+                    <div class="recorder-btn-mic">🎙️</div>
+                </div>
+            </div>
+
+            <!-- ABA 4: HISTÓRIAS -->
+            <div id="sec-stories" class="view-section">
+                <div class="story-card">
+                    <h3>Exemplo de Título</h3>
+                    <p style="color: #cbd5e1; margin-top: 6px; font-size: 14px;">Aqui você escreve fatos ou segredos de alguém.</p>
+                </div>
+            </div>
+
+            <!-- ABA 5: LUPA -->
+            <div id="sec-search" class="view-section">
+                <div class="search-glass-panel">
+                    <div class="search-box-wrapper">
+                        <input type="text" id="global-search-input" placeholder="Buscar registros..." oninput="performSearch()">
+                    </div>
+                    <div id="search-info" class="search-counter"></div>
+                    <div id="search-results"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRA DOCK INFERIOR -->
+        <div class="dock-container">
+            <div class="dock">
+                <button class="dock-btn active" onclick="switchTab(this, 'sec-people', 'Pessoas Registradas')">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </button>
+                <button class="dock-btn" onclick="switchTab(this, 'sec-videos', '')">
+                    <svg viewBox="0 0 24 24"><path d="M19 4H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-9 11V9l5 3-5 3z"/></svg>
+                </button>
+                <button class="dock-btn" onclick="switchTab(this, 'sec-audios', '')">
+                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                </button>
+                <button class="dock-btn" onclick="switchTab(this, 'sec-stories', 'Histórias & Curiosidades')">
+                    <svg viewBox="0 0 24 24"><path d="M3 3v18h18V3H3zm16 16H5V5h14v14z"/></svg>
+                </button>
+                <div class="search-separator"></div>
+                <button class="dock-btn" onclick="switchTab(this, 'sec-search', 'Busca Global')">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= SUB-TELA: ADICIONAR REGISTRO (FOTO 2) ================= -->
+    <div id="add-person-screen">
+        <div class="back-arrow" onclick="closeAddPersonScreen()">&larr;</div>
+        
+        <!-- Input de arquivo oculto para pegar imagem do rolo da câmera -->
+        <input type="file" id="photo-input" accept="image/*" style="display: none;" onchange="previewImage(event)">
+        
+        <div class="photo-picker-circle" id="picker-preview" onclick="document.getElementById('photo-input').click()">
+            <span id="camera-icon">📷</span>
+        </div>
+
+        <div class="form-input-container">
+            <span class="form-input-label-name">Nome:</span>
+            <input type="text" id="new-person-name" class="form-field" placeholder="Digite o nome completo...">
+
+            <span class="form-input-label-desc">Descrição:</span>
+            <input type="text" id="new-person-desc" class="form-field" placeholder="(é Opcional eu colocar texto aqui)">
+            
+            <button class="save-person-btn" onclick="saveNewPerson()">Salvar Registro</button>
+        </div>
+    </div>
+
+
+    <!-- ================= SUB-TELA: VISUALIZAR PERFIL COMPLETO (FOTO 3) ================= -->
+    <div id="view-profile-screen">
+        <div class="back-arrow" onclick="closeProfile()">&larr;</div>
+        
+        <div class="profile-photo-large" id="profile-view-photo"></div>
+        <h1 class="profile-name-large" id="profile-view-name">Erika Araújo</h1>
+        <p class="profile-desc-large" id="profile-view-desc">(é Opcional eu colocar texto aqui)</p>
+
+        <!-- Ícone decorativo inferior da galeria de fotos/vídeos igual ao da foto 3 -->
+        <div class="profile-footer-icon">
+            <svg viewBox="0 0 24 24" fill="#a0a5b5"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zm-2-7l-2.5 3.01L12 9l-3 4h10l-3-4z"/></svg>
+        </div>
+    </div>
+
+
+    <!-- ================= SCRIPTS DE CONTROLE JAVASCRIPT ================= -->
+    <script>
+        let currentPhotoData = ""; // Armazena a imagem em formato de texto (Base64)
+
+        function toggleNameList(show) {
+            const list = document.getElementById('access-name-list');
+            list.style.display = show ? 'block' : 'none';
+        }
+
+        function triggerPasswordScreen() {
+            document.getElementById('main-wrapper').style.display = 'none';
+            document.getElementById('password-screen').style.display = 'flex';
+            document.getElementById('security-key').focus();
+        }
+
+        function checkPassword() {
+            const inputKey = document.getElementById('security-key').value;
+            const correctKey = "gui#ttw055kklm"; 
+
+            if (inputKey === correctKey) {
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('secret-dashboard').style.display = 'block';
+            } else {
+                alert("Acesso Negado. Chave incorreta para o Duarte Files.");
+                document.getElementById('security-key').value = "";
+            }
+        }
+
+        document.getElementById('security-key').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') { checkPassword(); }
+        });
+
+        function switchTab(button, sectionId, headerText) {
+            document.querySelectorAll('.dock-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            
+            button.classList.add('active');
+            document.getElementById(sectionId).classList.add('active');
+            
+            const mainHeader = document.getElementById('main-header');
+            const plusBtn = document.getElementById('header-add-icon');
+
+            if (headerText === "") {
+                mainHeader.style.display = 'none'; 
+            } else {
+                mainHeader.style.display = 'flex';
+                mainHeader.querySelector('h2').innerText = headerText;
+                // Exibe o botão de (+) somente se estiver na aba de Pessoas
+                plusBtn.style.display = (sectionId === 'sec-people') ? 'flex' : 'none';
+            }
+        }
+
+        /* Funções para a sub-tela de criação de pessoas */
+        function openAddPersonScreen() {
+            document.getElementById('add-person-screen').style.display = 'flex';
+        }
+
+        function closeAddPersonScreen() {
+            document.getElementById('add-person-screen').style.display = 'none';
+            // Reseta o formulário
+            document.getElementById('new-person-name').value = "";
+            document.getElementById('new-person-desc').value = "";
+            document.getElementById('picker-preview').style.backgroundImage = "none";
+            document.getElementById('camera-icon').style.display = "block";
+            currentPhotoData = "";
+        }
+
+        // Transforma a foto tirada ou selecionada em background para o círculo
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                currentPhotoData = reader.result;
+                const preview = document.getElementById('picker-preview');
+                preview.style.backgroundImage = `url('${currentPhotoData}')`;
+                document.getElementById('camera-icon').style.display = "none";
+            }
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        // Salva os dados na aba principal de pessoas e adiciona ao banco da lupa
+        function saveNewPerson() {
+            const name = document.getElementById('new-person-name').value.trim();
+            let desc = document.getElementById('new-person-desc').value.trim();
+
+            if (!name) {
+                alert("Por favor, digite pelo menos um Nome para realizar o registro.");
+                return;
+            }
+            if (!desc) { desc = "(é Opcional eu colocar texto aqui)"; }
+
+            // Cria o card físico na tela do Grid
+            const grid = document.getElementById('custom-people-grid');
+            const card = document.createElement('div');
+            card.className = "person-card";
+            
+            // Define o clique do novo card para abrir a visualização detalhada
+            card.onclick = function() { openProfile(name, currentPhotoData, desc); };
+
+            // Renderiza o dedão da foto (thumbnail) se houver imagem carregada
+            const thumbStyle = currentPhotoData ? `style="background-image: url('${currentPhotoData}')"` : "";
+            
+            card.innerHTML = `
+                <div class="person-thumb" ${thumbStyle}></div>
+                <div class="person-name-label">${name}</div>
+            `;
+            grid.appendChild(card);
+
+            // Alimenta dinamicamente a inteligência da barra de pesquisas
+            database.push({ type: "Pessoa", name: name, content: desc });
+
+            closeAddPersonScreen();
+        }
+
+        /* Funções para abrir e fechar a folha de perfil preenchida */
+        function openProfile(name, photoBase64, description) {
+            document.getElementById('profile-view-name').innerText = name;
+            document.getElementById('profile-view-desc').innerText = description;
+            
+            const viewPhoto = document.getElementById('profile-view-photo');
+            if (photoBase64) {
+                viewPhoto.style.backgroundImage = `url('${photoBase64}')`;
+            } else {
+                viewPhoto.style.backgroundImage = "none";
+            }
+            document.getElementById('view-profile-screen').style.display = 'flex';
+        }
+
+        function closeProfile() {
+            document.getElementById('view-profile-screen').style.display = 'none';
+        }
+
+        // Banco de dados simulado da lupa
+        const database = [
+            { type: "História", name: "Lucas", content: "Curiosidade registrada sobre testes de segurança no sistema." },
+            { type: "Vídeo", name: "Lucas", content: "Gameplay de teste gravada com áudio interno limpo." },
+            { type: "História", name: "Duarte", content: "Criador e administrador principal da base de arquivos virtuais." }
+        ];
+
+        function performSearch() {
+            const query = document.getElementById('global-search-input').value.toLowerCase();
+            const resultsContainer = document.getElementById('search-results');
+            const infoContainer = document.getElementById('search-info');
+            
+            resultsContainer.innerHTML = "";
+            infoContainer.innerHTML = "";
+
+            if(query.trim() === "") return;
+
+            const filtered = database.filter(item => item.name.toLowerCase().includes(query) || item.content.toLowerCase().includes(query));
+            
+            if(filtered.length === 0) {
+                infoContainer.innerText = "Exibindo 0 de 0 resultados.";
+                resultsContainer.innerHTML = "<p style='color: #888; font-size:14px; margin-top:10px;'>Nenhum registro encontrado.</p>";
+                return;
+            }
+
+            infoContainer.innerText = `Exibindo 1 de ${filtered.length} resultados.`;
+
+            filtered.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.style.marginTop = "15px";
+                itemCard.className = "story-card";
+                itemCard.innerHTML = `
+                    <p style="font-size:11px; color:#00f5d4; font-weight:bold;">[${item.type}]</p>
+                    <p style="margin: 4px 0;"><span class="highlight-name">${item.name}</span></p>
+                    <p style="color:#cbd5e1; font-size:14px;">${item.content}</p>
+                `;
+                resultsContainer.appendChild(itemCard);
+            });
+        }
+    </script>
+</body>
+</html>
